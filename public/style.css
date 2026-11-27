@@ -60,8 +60,12 @@ color:blue;
 padding:0 10px 0 10px;
 }
 
-.main-contain{
+.icon-contain{
 margin-top:30px;
+display:flex;
+}
+.icon-contain .container{
+margin:10px;
 }
 .icon-table{
 display:grid;
@@ -72,6 +76,8 @@ border-collapse: collapse;
 border:1px solid black;
 border-collapse:collapse;
 align-content:center;
+
+word-break:keep-all;
 }
 .icon-table img{
 width:50px;
