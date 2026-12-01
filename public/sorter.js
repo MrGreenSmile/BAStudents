@@ -17,6 +17,11 @@ function applyFilters(idx = ''){
     if(filter4unique){
         filtered = filtered.filter(el => el.uniqueItem.name != "")
     }
+	if(filter4gimm){
+		filtered = filtered.filter(el => el.skills.ex[0].content.includes(idx))
+
+		console.log("기절1.5")
+	}
 
     tag_ids = [];
     skill_ids = [];
@@ -115,4 +120,34 @@ function sorter(){
 	cells.innerHTML = ''
 	main(filtered)
 	eventer()
+}
+
+
+
+
+
+
+let filter4gimm = false
+let current_gimm_ind = ''
+
+function filter_gimm(idx){
+    const buttons = document.querySelectorAll('.sorter-button.uniqueItem');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+	console.log("기절1")
+    if(current_gimm_ind === idx){
+        filter4gimm = false;
+        current_gimm_ind = "";
+    }
+    else{
+        filter4gimm = true;
+        current_gimm_ind = idx;
+
+        if(window.event && window.event.currentTarget){
+            window.event.currentTarget.classList.add('active');
+        }
+    }
+    applyFilters();
+
+	console.log("기절2")
 }
