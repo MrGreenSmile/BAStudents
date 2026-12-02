@@ -84,19 +84,18 @@
 <script src="./sorter.js" charset="utf-8"></script>
 <script>
 document.title = 'BA Students'
+
+
+//students.sort((a, b) => {if(a.release < b.release){return -1}})
 let filtered = students
 let cells = document.getElementById('Cells')
+
 
 
 let tag_ids = []
 let skill_ids = []
 let sig_ids = []
 let unique_ids = []
-function clearAll(){
-console.log('cleared')
-}
-
-
 
 
 
@@ -562,7 +561,7 @@ function eventer(){
 	});
 }
 
-//students.sort((a, b) => {if(a.release < b.release){return -1}})
+
 main(students)
 eventer()
 
