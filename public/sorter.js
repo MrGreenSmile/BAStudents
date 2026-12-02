@@ -4,6 +4,10 @@ let filter4school = false
 let filter4unique = false
 let current_school_idx = ''
 
+let filter4gimm = false
+
+let current_gimmic_idx = ''
+
 
 function applyFilters(idx = ''){
     let filtered = students;
@@ -18,9 +22,11 @@ function applyFilters(idx = ''){
         filtered = filtered.filter(el => el.uniqueItem.name != "")
     }
 	if(filter4gimm){
-		filtered = filtered.filter(el => el.skills.ex[0].content.includes(idx))
-
-		console.log("기절1.5")
+		filtered = filtered.filter(el => el.skills.ex[0].content.includes(current_gimmic_idx)
+            || el.skills.basic[0].content.includes(current_gimmic_idx)
+            || el.skills.enhance[0].content.includes(current_gimmic_idx)
+            || el.skills.sub[0].content.includes(current_gimmic_idx)
+            )
 	}
 
     tag_ids = [];
@@ -84,6 +90,25 @@ function filter_uniqueItem(idx){
     }
     applyFilters();
 }
+function filter_gimm(idx){
+    const buttons = document.querySelectorAll('.sorter-button.cc');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+
+    if(current_gimmic_idx === idx){
+        filter4gimm = false;
+        current_gimmic_idx = "";
+    }
+    else{
+        filter4gimm = true;
+        current_gimmic_idx = idx;
+
+        if(window.event && window.event.currentTarget){
+            window.event.currentTarget.classList.add('active');
+        }
+    }
+    applyFilters();
+}
 
 
 
@@ -126,12 +151,12 @@ function sorter(){
 
 
 
-
+/*
 let filter4gimm = false
 let current_gimm_ind = ''
 
 function filter_gimm(idx){
-    const buttons = document.querySelectorAll('.sorter-button.uniqueItem');
+    const buttons = document.querySelectorAll('.sorter-box.horror');
     buttons.forEach(btn => btn.classList.remove('active'));
 
 	console.log("기절1")
@@ -151,3 +176,4 @@ function filter_gimm(idx){
 
 	console.log("기절2")
 }
+*/
