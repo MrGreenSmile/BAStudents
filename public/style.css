@@ -93,11 +93,29 @@ text-align:center;
 
 margin:10px;
 }
-.sorter div{
+.sorter-box{
 width:100px;
 font-size:17px;
 }
 .sorter-button{
+cursor:pointer;
+border:1px solid blue;
+border-width:0 0 0 1px;
+}
+.search{
+display:flex;
+border:1px solid blue;
+border-radius:10px;
+width:500px;
+text-align:center;
+
+margin:10px;
+}
+.search-box{
+width:100px;
+font-size:17px;
+}
+.search-button{
 cursor:pointer;
 border:1px solid blue;
 border-width:0 0 0 1px;

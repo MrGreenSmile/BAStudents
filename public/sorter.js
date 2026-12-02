@@ -23,6 +23,7 @@ function applyFilters(idx = ''){
     }
 	if(filter4gimm){
 		filtered = filtered.filter(el => el.skills.ex[0].content.includes(current_gimmic_idx)
+            || el.skills.ex[0].values.additional_effect?.max.includes(current_gimmic_idx)
             || el.skills.basic[0].content.includes(current_gimmic_idx)
             || el.skills.enhance[0].content.includes(current_gimmic_idx)
             || el.skills.sub[0].content.includes(current_gimmic_idx)
@@ -91,7 +92,7 @@ function filter_uniqueItem(idx){
     applyFilters();
 }
 function filter_gimm(idx){
-    const buttons = document.querySelectorAll('.sorter-button.cc');
+    const buttons = document.querySelectorAll('.search-button.cc');
     buttons.forEach(btn => btn.classList.remove('active'));
 
 
